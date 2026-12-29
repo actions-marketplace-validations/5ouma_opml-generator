@@ -16,11 +16,11 @@ jobs:
     permissions:
       pull-requests: write
     if: ${{ github.event.pull_request.user.login == 'renovate[bot]' && github.event.pull_request.merged }}
-    runs-on: Ubuntu-Slim
+    runs-on: ubuntu-slim
     timeout-minutes: 1
 
     steps:
       - name: 🏷️ Add label to past Pull Requests
-        uses: 5ouma/utils/label-past-pr@6936a0ea78546063fc4661ae07f6c0ebdf5a6039 # v0.12.4
+        uses: 5ouma/utils/label-past-pr@v0.14.0
         with:
           label: 🕰️ Past Dependencies

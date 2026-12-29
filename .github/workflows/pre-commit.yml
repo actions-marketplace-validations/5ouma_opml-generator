@@ -15,11 +15,13 @@ concurrency:
 jobs:
   pre-commit:
     name: 🚸 pre-commit
-    runs-on: Ubuntu-Latest
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     steps:
       - name: 🚸 Run pre-commit
-        uses: 5ouma/utils/pre-commit@6936a0ea78546063fc4661ae07f6c0ebdf5a6039 # v0.12.4
+        uses: 5ouma/utils/pre-commit@v0.14.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
